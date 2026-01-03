@@ -1,0 +1,211 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var roles = user != null ? await UserManager.GetRolesAsync(user) : new List<string>();
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<div id="kt_aside" class="aside" data-kt-drawer="true" data-kt-drawer-enabled="false">
+    <!-- Logo -->
+    <div class="aside-logo">
+        <a asp-controller="Dashboard" asp-action="Index">
+            <i class="bi bi-mortarboard-fill text-white" style="font-size: 24px;"></i>
+            <span class="logo-text">CenterConnect</span>
+        </a>
+        <div id="kt_aside_toggle" class="aside-toggle d-lg-none">
+            <i class="bi bi-x" style="font-size: 24px; cursor: pointer;"></i>
+        </div>
+    </div>
+
+    <!-- Menu -->
+    <div class="aside-menu">
+        <div id="kt_aside_menu_wrapper" class="menu menu-column">
+
+            @if (roles.Contains("Admin"))
+            {
+                <!-- ADMIN MENU -->
+                <div class="menu-section">ADMIN</div>
+
+                <div class="menu-item @(currentController == "AdminDashboard" ? "here" : "")">
+                    <a class="menu-link @(currentController == "AdminDashboard" ? "active" : "")"
+                       asp-controller="AdminDashboard" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-speedometer2"></i>
+                        </span>
+                        <span class="menu-title">Dashboard</span>
+                    </a>
+                </div>
+
+                <div class="menu-item @(currentController == "AdminInstructors" ? "here" : "")">
+                    <a class="menu-link @(currentController == "AdminInstructors" ? "active" : "")"
+                       asp-controller="AdminInstructors" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-person-badge"></i>
+                        </span>
+                        <span class="menu-title">Instructors</span>
+                    </a>
+                </div>
+
+                <div class="menu-item @(currentController == "AdminStudents" ? "here" : "")">
+                    <a class="menu-link @(currentController == "AdminStudents" ? "active" : "")"
+                       asp-controller="AdminStudents" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-people"></i>
+                        </span>
+                        <span class="menu-title">Students</span>
+                    </a>
+                </div>
+
+                <div class="menu-item @(currentController == "AdminCourses" ? "here" : "")">
+                    <a class="menu-link @(currentController == "AdminCourses" ? "active" : "")"
+                       asp-controller="AdminCourses" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-book"></i>
+                        </span>
+                        <span class="menu-title">Courses</span>
+                    </a>
+                </div>
+
+                <div class="menu-section">SYSTEM</div>
+
+                <div class="menu-item @(currentController == "AdminReports" ? "here" : "")">
+                    <a class="menu-link @(currentController == "AdminReports" ? "active" : "")"
+                       asp-controller="AdminReports" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-bar-chart"></i>
+                        </span>
+                        <span class="menu-title">Reports</span>
+                    </a>
+                </div>
+
+                <div class="menu-item @(currentController == "AdminSettings" ? "here" : "")">
+                    <a class="menu-link @(currentController == "AdminSettings" ? "active" : "")"
+                       asp-controller="AdminSettings" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-gear"></i>
+                        </span>
+                        <span class="menu-title">Settings</span>
+                    </a>
+                </div>
+            }
+
+            <!-- INSTRUCTOR SIDEBAR - FIXED LINKS -->
+            @if (User.IsInRole("Instructor"))
+            {
+                <div class="menu menu-column">
+                    <div class="menu-item">
+                        <div class="menu-section">Instructor Portal</div>
+                    </div>
+                    <div class="menu-item">
+                        <a class="menu-link" asp-area="" asp-controller="InstructorDashboard" asp-action="Index">
+                            <span class="menu-icon"><i class="bi bi-speedometer2"></i></span>
+                            <span class="menu-title">Dashboard</span>
+                        </a>
+                    </div>
+                    <div class="menu-item">
+                        <a class="menu-link" asp-area="" asp-controller="Profile" asp-action="Index">
+                            <span class="menu-icon"><i class="bi bi-person-circle"></i></span>
+                            <span class="menu-title">My Profile</span>
+                        </a>
+                    </div>
+                    <div class="menu-item">
+                        <a class="menu-link" asp-area="" asp-controller="MyCourses" asp-action="Index">
+                            <span class="menu-icon"><i class="bi bi-journal-text"></i></span>
+                            <span class="menu-title">My Courses</span>
+                        </a>
+                    </div>
+                    <div class="menu-item">
+                        <a class="menu-link" asp-area="" asp-controller="QuestionQueue" asp-action="Index">
+                            <span class="menu-icon"><i class="bi bi-chat-left-dots"></i></span>
+                            <span class="menu-title">Question Queue</span>
+                        </a>
+                    </div>
+                    <div class="menu-item">
+                        <a class="menu-link" asp-area="" asp-controller="Availability" asp-action="Index">
+                            <span class="menu-icon"><i class="bi bi-calendar-check"></i></span>
+                            <span class="menu-title">Availability</span>
+                        </a>
+                    </div>
+                </div>
+            }
+            @if (roles.Contains("Student"))
+            {
+                <!-- STUDENT MENU -->
+                <div class="menu-section">STUDENT</div>
+
+                <div class="menu-item @(currentController == "StudentDashboard" ? "here" : "")">
+                    <a class="menu-link @(currentController == "StudentDashboard" ? "active" : "")"
+                       asp-controller="StudentDashboard" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-speedometer2"></i>
+                        </span>
+                        <span class="menu-title">Dashboard</span>
+                    </a>
+                </div>
+
+                <div class="menu-section">LEARNING</div>
+
+                <div class="menu-item @(currentController == "Enrollment" ? "here" : "")">
+                    <a class="menu-link @(currentController == "Enrollment" ? "active" : "")"
+                       asp-controller="Enrollment" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-book"></i>
+                        </span>
+                        <span class="menu-title">My Courses</span>
+                    </a>
+                </div>
+
+                <div class="menu-item @(currentController == "Instructors" ? "here" : "")">
+                    <a class="menu-link @(currentController == "Instructors" ? "active" : "")"
+                       asp-controller="Instructors" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-person-badge"></i>
+                        </span>
+                        <span class="menu-title">Instructors</span>
+                    </a>
+                </div>
+
+                <div class="menu-item @(currentController == "Question" ? "here" : "")">
+                    <a class="menu-link @(currentController == "Question" ? "active" : "")"
+                       asp-controller="Question" asp-action="Ask">
+                        <span class="menu-icon">
+                            <i class="bi bi-question-circle"></i>
+                        </span>
+                        <span class="menu-title">Ask Question</span>
+                    </a>
+                </div>
+
+                <div class="menu-item @(currentController == "Meetings" ? "here" : "")">
+                    <a class="menu-link @(currentController == "Meetings" ? "active" : "")"
+                       asp-controller="Meetings" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-calendar-event"></i>
+                        </span>
+                        <span class="menu-title">My Meetings</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="aside-footer">
+        <div class="d-flex align-items-center">
+            <div class="symbol symbol-40px me-3">
+                <div class="symbol-label bg-light-primary">
+                    <span class="text-primary fw-bold">@(user?.FirstName?.Substring(0, 1))@(user?.LastName?.Substring(0, 1))</span>
+                </div>
+            </div>
+            <div class="flex-grow-1">
+                <span class="text-white fw-bold d-block fs-7">@user?.FirstName @user?.LastName</span>
+                <span class="text-white-50 fw-semibold fs-8">@(roles.FirstOrDefault())</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile overlay -->
+<div class="drawer-overlay" id="kt_aside_overlay"></div>

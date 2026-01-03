@@ -1,0 +1,100 @@
+﻿@model List<CenterConnect.Models.ViewModels.Instructor.AvailabilityViewModel>
+
+@{
+    ViewData["Title"] = "Set Availability";
+    var daysOfWeek = new[] { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
+}
+
+<div class="row g-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-2">Set Availability</h1>
+                <p class="text-muted mb-0">Configure your weekly schedule</p>
+            </div>
+            <a asp-controller="InstructorDashboard" asp-action="Index" class="btn btn-light">
+                <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Index" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Available</th>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.Count; i++)
+                                {
+                                    <tr>
+                                        <td>
+                                            <strong>@daysOfWeek[Model[i].DayOfWeek]</strong>
+                                            <input type="hidden" asp-for="@Model[i].DayOfWeek" />
+                                        </td>
+                                        <td>
+                                            <div class="form-check form-switch">
+                                                <input asp-for="@Model[i].IsAvailable"
+                                                       class="form-check-input"
+                                                       type="checkbox" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <input asp-for="@Model[i].StartTime"
+                                                   type="time"
+                                                   class="form-control"
+                                                   style="width: 150px;" />
+                                        </td>
+                                        <td>
+                                            <input asp-for="@Model[i].EndTime"
+                                                   type="time"
+                                                   class="form-control"
+                                                   style="width: 150px;" />
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="separator my-4"></div>
+
+                    <div class="d-flex justify-content-end gap-3">
+                        <a asp-controller="InstructorDashboard" asp-action="Index" class="btn btn-light">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-2"></i>Save Availability
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card bg-light-info">
+            <div class="card-body">
+                <h5 class="mb-3"><i class="bi bi-info-circle me-2"></i>Availability Guidelines</h5>
+                <ul class="mb-0">
+                    <li class="mb-2">Toggle each day on/off to indicate availability</li>
+                    <li class="mb-2">Set your preferred working hours for each day</li>
+                    <li class="mb-2">Students can only schedule meetings during your available times</li>
+                    <li>Update your schedule regularly to avoid conflicts</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

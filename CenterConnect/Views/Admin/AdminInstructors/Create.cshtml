@@ -1,0 +1,171 @@
+﻿@model CenterConnect.Models.ViewModels.Admin.CreateInstructorViewModel
+
+@{
+    ViewData["Title"] = "Create Instructor";
+}
+
+<div class="page-content">
+    <div class="page-header">
+        <h1 class="page-title">Create New Instructor</h1>
+        <p class="page-subtitle">Add a new instructor to the system</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Instructor Information</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="AdminInstructors" asp-action="Create" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <!-- Profile Picture Upload -->
+                        <div class="mb-4 text-center">
+                            <div class="mb-3">
+                                <img id="profilePreview" src="/images/default-profile.jpg" alt="Profile Preview"
+                                     class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover;">
+                            </div>
+                            <div>
+                                <label asp-for="ProfilePicture" class="form-label">Upload Profile Picture</label>
+                                <input asp-for="ProfilePicture" type="file" class="form-control" accept="image/*" id="profilePictureInput" />
+                                <span asp-validation-for="ProfilePicture" class="text-danger"></span>
+                                <small class="text-muted d-block mt-1">Accepted formats: JPG, PNG, GIF (Max 5MB)</small>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Personal Information -->
+                        <div class="mb-4">
+                            <h5 class="fw-semibold mb-3">Personal Information</h5>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="FirstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                                    <input asp-for="FirstName" class="form-control" placeholder="Enter first name" />
+                                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label asp-for="LastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                    <input asp-for="LastName" class="form-control" placeholder="Enter last name" />
+                                    <span asp-validation-for="LastName" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label asp-for="Email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                                    <input asp-for="Email" class="form-control" type="email" placeholder="instructor@example.com" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label asp-for="Password" class="form-label">Password <span class="text-danger">*</span></label>
+                                    <input asp-for="Password" class="form-control" type="password" placeholder="Enter password" />
+                                    <span asp-validation-for="Password" class="text-danger"></span>
+                                    <small class="text-muted">Password must be at least 6 characters with uppercase, lowercase, and number</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Professional Information -->
+                        <div class="mb-4">
+                            <h5 class="fw-semibold mb-3">Professional Information</h5>
+
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label asp-for="Bio" class="form-label">Bio</label>
+                                    <textarea asp-for="Bio" class="form-control" rows="3" placeholder="Brief biography of the instructor"></textarea>
+                                    <span asp-validation-for="Bio" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label asp-for="Expertise" class="form-label">Expertise / Specialization</label>
+                                    <input asp-for="Expertise" class="form-control" placeholder="e.g., Web Development, Data Science, AI" />
+                                    <span asp-validation-for="Expertise" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label asp-for="Education" class="form-label">Education</label>
+                                    <input asp-for="Education" class="form-control" placeholder="e.g., M.Sc. Computer Science" />
+                                    <span asp-validation-for="Education" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label asp-for="YearsOfExperience" class="form-label">Years of Experience</label>
+                                    <input asp-for="YearsOfExperience" class="form-control" type="number" min="0" placeholder="0" />
+                                    <span asp-validation-for="YearsOfExperience" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex gap-2 justify-content-end mt-4">
+                            <a asp-controller="AdminInstructors" asp-action="Index" class="btn btn-light">
+                                <i class="bi bi-x-circle me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle me-2"></i>Create Instructor
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Tips Card -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="bi bi-info-circle me-2"></i>Quick Tips
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <ul style="padding-left: 1.25rem; margin: 0;">
+                        <li class="mb-2">
+                            <strong>Profile Picture:</strong> Upload a professional photo
+                        </li>
+                        <li class="mb-2">
+                            <strong>Email:</strong> Will be used as the login username
+                        </li>
+                        <li class="mb-2">
+                            <strong>Password:</strong> Must meet security requirements
+                        </li>
+                        <li class="mb-2">
+                            <strong>Bio:</strong> Shown to students on profile
+                        </li>
+                        <li class="mb-2">
+                            <strong>Expertise:</strong> Helps students find the right instructor
+                        </li>
+                        <li>
+                            After creation, instructor will be marked as "Available"
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Preview image before upload
+        document.getElementById('profilePictureInput').addEventListener('change', function(e) {
+            if (e.target.files && e.target.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profilePreview').src = e.target.result;
+                }
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+    </script>
+}

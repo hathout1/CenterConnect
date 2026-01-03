@@ -1,0 +1,134 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    var user = await UserManager.GetUserAsync(User);
+}
+
+<div id="kt_header" class="header">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+
+        <!-- Mobile Toggle -->
+        <button class="btn btn-icon btn-sm" id="kt_aside_mobile_toggle">
+            <i class="bi bi-list" style="font-size: 24px;"></i>
+        </button>
+
+        <!-- Search (Optional) -->
+        <div class="d-flex align-items-center flex-grow-1 mx-5 d-none d-lg-flex">
+            <div class="position-relative w-100" style="max-width: 400px;">
+                <i class="bi bi-search position-absolute" style="left: 1rem; top: 50%; transform: translateY(-50%); color: #a1a5b7;"></i>
+                <input type="text"
+                       class="form-control form-control-sm"
+                       id="kt_header_search_input"
+                       placeholder="Search...">
+            </div>
+        </div>
+
+        <!-- Right Side Icons -->
+        <div class="d-flex align-items-center">
+
+            <!-- Notifications -->
+            <div class="dropdown me-3">
+                <button class="btn btn-icon btn-sm position-relative" type="button" data-bs-toggle="dropdown">
+                    <i class="bi bi-bell" style="font-size: 20px;"></i>
+                    <span class="bullet bullet-dot bg-danger position-absolute"></span>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end menu-sub-dropdown w-350px p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h5 class="mb-0">Notifications</h5>
+                        <span class="badge badge-light-primary">3 New</span>
+                    </div>
+                    <div class="separator mb-3"></div>
+
+                    <!-- Sample Notification -->
+                    <div class="d-flex align-items-start mb-3 p-2 rounded hover-bg-light">
+                        <div class="symbol symbol-40px me-3">
+                            <div class="symbol-label bg-light-success">
+                                <i class="bi bi-check-circle text-success"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold text-gray-800 fs-7">New Meeting Scheduled</div>
+                            <div class="text-gray-600 fs-8">Meeting with instructor on Jan 15</div>
+                            <div class="text-muted fs-8 mt-1">2 hours ago</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start mb-3 p-2 rounded hover-bg-light">
+                        <div class="symbol symbol-40px me-3">
+                            <div class="symbol-label bg-light-primary">
+                                <i class="bi bi-chat-dots text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold text-gray-800 fs-7">Question Answered</div>
+                            <div class="text-gray-600 fs-8">Your question has been answered</div>
+                            <div class="text-muted fs-8 mt-1">5 hours ago</div>
+                        </div>
+                    </div>
+
+                    <div class="separator my-3"></div>
+                    <div class="text-center">
+                        <a href="#" class="btn btn-sm btn-light-primary">View All</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Menu -->
+            <div class="dropdown">
+                <button class="btn btn-icon btn-sm d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+                    <div class="symbol symbol-35px">
+                        <div class="symbol-label bg-light-primary">
+                            <span class="text-primary fw-bold fs-7">@(user?.FirstName?.Substring(0, 1))@(user?.LastName?.Substring(0, 1))</span>
+                        </div>
+                    </div>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end menu-sub-dropdown p-3" style="min-width: 250px;">
+
+                    <!-- User Info -->
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="symbol symbol-50px me-3">
+                            <div class="symbol-label bg-light-primary">
+                                <span class="text-primary fw-bold fs-5">@(user?.FirstName?.Substring(0, 1))@(user?.LastName?.Substring(0, 1))</span>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold text-gray-800 fs-6">@user?.FirstName @user?.LastName</div>
+                            <div class="text-muted fs-7">@user?.Email</div>
+                        </div>
+                    </div>
+
+                    <div class="separator mb-3"></div>
+
+                    <!-- Menu Items -->
+                    @if (User.IsInRole("Instructor"))
+                    {
+                        <a asp-controller="Profile" asp-action="Index" class="dropdown-item rounded mb-1">
+                            <i class="bi bi-person-circle me-2"></i>
+                            <span>My Profile</span>
+                        </a>
+                    }
+
+                    <a href="#" class="dropdown-item rounded mb-1">
+                        <i class="bi bi-gear me-2"></i>
+                        <span>Account Settings</span>
+                    </a>
+
+                    <a href="#" class="dropdown-item rounded mb-1">
+                        <i class="bi bi-shield-check me-2"></i>
+                        <span>Privacy & Security</span>
+                    </a>
+
+                    <div class="separator my-3"></div>
+
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                        <button type="submit" class="dropdown-item rounded text-danger">
+                            <i class="bi bi-box-arrow-right me-2"></i>
+                            <span>Sign Out</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,125 @@
+﻿@model CenterConnect.Models.ViewModels.Student.StudentDashboardViewModel
+
+@{
+    ViewData["Title"] = "Student Dashboard";
+    ViewData["Breadcrumbs"] = new List<(string, string, string, string)>
+    {
+        ("Dashboard", "", "", "")
+    };
+}
+
+<div class="row g-4">
+    <!-- Welcome Message -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="mb-3">Welcome back, @Model.StudentName! 📚</h1>
+                <p class="text-muted mb-0">Continue your learning journey today.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-card-title">Enrolled Courses</div>
+                    <div class="stat-card-value">@Model.EnrolledCourses</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-book"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="Question" asp-action="Index" class="btn btn-light-secondary w-100 py-4">
+            <i class="bi bi-list-check fs-2 d-block mb-2"></i>
+            <span>My Questions</span>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card stat-card-warning">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-card-title">Pending Questions</div>
+                    <div class="stat-card-value">@Model.PendingQuestions</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-question-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card stat-card-success">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-card-title">Upcoming Meetings</div>
+                    <div class="stat-card-value">@Model.UpcomingMeetings</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-calendar-event"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Quick Actions</h3>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <a asp-controller="Enrollment" asp-action="Index" class="btn btn-light-primary w-100 py-4">
+                            <i class="bi bi-book fs-2 d-block mb-2"></i>
+                            <span>Browse Courses</span>
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a asp-controller="Instructors" asp-action="Index" class="btn btn-light-success w-100 py-4">
+                            <i class="bi bi-person-badge fs-2 d-block mb-2"></i>
+                            <span>View Instructors</span>
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a asp-controller="Question" asp-action="Ask" class="btn btn-light-warning w-100 py-4">
+                            <i class="bi bi-question-circle fs-2 d-block mb-2"></i>
+                            <span>Ask Question</span>
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a asp-controller="Meetings" asp-action="Index" class="btn btn-light-info w-100 py-4">
+                            <i class="bi bi-calendar-event fs-2 d-block mb-2"></i>
+                            <span>My Meetings</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Courses -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">My Enrolled Courses</h3>
+            </div>
+            <div class="card-body">
+                <div class="text-center py-5">
+                    <i class="bi bi-book text-muted" style="font-size: 48px;"></i>
+                    <p class="text-muted mt-3">You haven't enrolled in any courses yet</p>
+                    <a asp-controller="Enrollment" asp-action="Index" class="btn btn-primary mt-2">
+                        Browse Available Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

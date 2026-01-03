@@ -1,0 +1,27 @@
+﻿@{
+    var breadcrumbs = ViewBag.Breadcrumbs as List<(string Title, string Controller, string Action, string Area)>;
+}
+
+@if (breadcrumbs != null && breadcrumbs.Any())
+{
+    <li class="breadcrumb-item">
+        <a asp-controller="Dashboard" asp-action="Index" class="text-muted text-hover-primary">Home</a>
+    </li>
+
+    @for (int i = 0; i < breadcrumbs.Count; i++)
+    {
+        var item = breadcrumbs[i];
+        var isLast = i == breadcrumbs.Count - 1;
+
+        <li class="breadcrumb-item @(isLast ? "text-gray-800" : "")">
+            @if (!isLast && !string.IsNullOrEmpty(item.Controller))
+            {
+                <a asp-area="@item.Area" asp-controller="@item.Controller" asp-action="@item.Action" class="text-muted text-hover-primary">@item.Title</a>
+            }
+            else
+            {
+                <span>@item.Title</span>
+            }
+        </li>
+    }
+}

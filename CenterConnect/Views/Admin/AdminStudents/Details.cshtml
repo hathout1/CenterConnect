@@ -1,0 +1,110 @@
+﻿@model CenterConnect.Models.Entities.Student
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="row g-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-2">Student Details</h1>
+                <p class="text-muted mb-0">View student information and activity</p>
+            </div>
+            <a asp-controller="AdminStudents" asp-action="Index" class="btn btn-light">
+                <i class="bi bi-arrow-left me-2"></i>Back to List
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="symbol symbol-50px mx-auto mb-3">
+                    <div class="symbol-label bg-light-success">
+                        <span class="text-success fw-bold fs-2">@Model.User.FirstName.Substring(0, 1)@Model.User.LastName.Substring(0, 1)</span>
+                    </div>
+                </div>
+                <h4 class="mb-1">@Model.User.FirstName @Model.User.LastName</h4>
+                <p class="text-muted mb-2">@Model.User.Email</p>
+                <span class="badge badge-success">@Model.StudentNumber</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Student Information</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Student Number:</div>
+                    <div class="col-sm-8">@Model.StudentNumber</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Email:</div>
+                    <div class="col-sm-8">@Model.User.Email</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Enrollment Date:</div>
+                    <div class="col-sm-8">@Model.EnrollmentDate.ToString("MMMM dd, yyyy")</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-bold">Status:</div>
+                    <div class="col-sm-8">
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge badge-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-danger">Inactive</span>
+                        }
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 fw-bold">Enrolled Courses:</div>
+                    <div class="col-sm-8">@Model.Enrollments.Count course(s)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Enrollments.Any())
+    {
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Enrolled Courses</h3>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Course</th>
+                                    <th>Enrollment Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var enrollment in Model.Enrollments)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="fw-bold">@enrollment.Course.Name</div>
+                                            <small class="text-muted">@enrollment.Course.Code</small>
+                                        </td>
+                                        <td>@enrollment.EnrollmentDate.ToString("MMM dd, yyyy")</td>
+                                        <td><span class="badge badge-success">@enrollment.Status</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

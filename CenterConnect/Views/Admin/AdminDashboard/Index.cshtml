@@ -1,0 +1,287 @@
+﻿@model CenterConnect.Models.ViewModels.Admin.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="row g-4 mb-4">
+    <!-- Page Header -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="mb-2">Admin Dashboard</h1>
+                <p class="text-muted mb-0">Manage your learning management system</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card stat-card-primary">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-card-title">Instructors</div>
+                    <div class="stat-card-value">@Model.TotalInstructors</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card stat-card-success">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-card-title">Students</div>
+                    <div class="stat-card-value">@Model.TotalStudents</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card stat-card-info">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-card-title">Courses</div>
+                    <div class="stat-card-value">@Model.TotalCourses</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-book"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card stat-card-warning">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-card-title">Enrollments</div>
+                    <div class="stat-card-value">@Model.TotalEnrollments</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-clipboard-check"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card" style="background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-card-title">Questions</div>
+                    <div class="stat-card-value">@Model.PendingQuestions</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-chat-left-dots"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card" style="background: linear-gradient(135deg, #EC4899 0%, #BE185D 100%);">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="stat-card-title">Meetings</div>
+                    <div class="stat-card-value">@Model.UpcomingMeetings</div>
+                </div>
+                <div class="stat-card-icon">
+                    <i class="bi bi-calendar-event"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Quick Actions</h3>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3 col-lg-2">
+                        <a asp-controller="AdminInstructors" asp-action="Create" class="btn btn-light-primary w-100 py-4">
+                            <i class="bi bi-person-plus fs-2 d-block mb-2"></i>
+                            <span>Add Instructor</span>
+                        </a>
+                    </div>
+                    <div class="col-md-3 col-lg-2">
+                        <a asp-controller="AdminStudents" asp-action="Create" class="btn btn-light-success w-100 py-4">
+                            <i class="bi bi-person-add fs-2 d-block mb-2"></i>
+                            <span>Add Student</span>
+                        </a>
+                    </div>
+                    <div class="col-md-3 col-lg-2">
+                        <a asp-controller="AdminCourses" asp-action="Create" class="btn btn-light-info w-100 py-4">
+                            <i class="bi bi-book-half fs-2 d-block mb-2"></i>
+                            <span>Add Course</span>
+                        </a>
+                    </div>
+                    <div class="col-md-3 col-lg-2">
+                        <a asp-controller="AdminReports" asp-action="Index" class="btn btn-light-warning w-100 py-4">
+                            <i class="bi bi-bar-chart fs-2 d-block mb-2"></i>
+                            <span>View Reports</span>
+                        </a>
+                    </div>
+                    <div class="col-md-3 col-lg-2">
+                        <a asp-controller="AdminSettings" asp-action="Index" class="btn btn-light-secondary w-100 py-4">
+                            <i class="bi bi-gear fs-2 d-block mb-2"></i>
+                            <span>Settings</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Overview -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="card-title">
+                    <i class="bi bi-person-badge me-2"></i>
+                    Instructor Management
+                </h3>
+                <a asp-controller="AdminInstructors" asp-action="Index" class="btn btn-sm btn-primary">
+                    Manage <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <h2 class="mb-0" style="font-size: 2.5rem; font-weight: 700; color: #667EEA;">@Model.TotalInstructors</h2>
+                        <p class="text-muted mb-0">Total Instructors</p>
+                    </div>
+                    <div style="font-size: 4rem; color: #667EEA; opacity: 0.2;">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-controller="AdminInstructors" asp-action="Index" class="btn btn-light btn-sm flex-fill">
+                        <i class="bi bi-list"></i> View All
+                    </a>
+                    <a asp-controller="AdminInstructors" asp-action="Create" class="btn btn-light btn-sm flex-fill">
+                        <i class="bi bi-plus-circle"></i> Add New
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="card-title">
+                    <i class="bi bi-people me-2"></i>
+                    Student Management
+                </h3>
+                <a asp-controller="AdminStudents" asp-action="Index" class="btn btn-sm btn-success">
+                    Manage <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <h2 class="mb-0" style="font-size: 2.5rem; font-weight: 700; color: #10B981;">@Model.TotalStudents</h2>
+                        <p class="text-muted mb-0">Total Students</p>
+                    </div>
+                    <div style="font-size: 4rem; color: #10B981; opacity: 0.2;">
+                        <i class="bi bi-people"></i>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-controller="AdminStudents" asp-action="Index" class="btn btn-light btn-sm flex-fill">
+                        <i class="bi bi-list"></i> View All
+                    </a>
+                    <a asp-controller="AdminStudents" asp-action="Create" class="btn btn-light btn-sm flex-fill">
+                        <i class="bi bi-plus-circle"></i> Add New
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="card-title">
+                    <i class="bi bi-book me-2"></i>
+                    Course Management
+                </h3>
+                <a asp-controller="AdminCourses" asp-action="Index" class="btn btn-sm btn-info">
+                    Manage <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <h2 class="mb-0" style="font-size: 2.5rem; font-weight: 700; color: #3B82F6;">@Model.TotalCourses</h2>
+                        <p class="text-muted mb-0">Total Courses</p>
+                    </div>
+                    <div style="font-size: 4rem; color: #3B82F6; opacity: 0.2;">
+                        <i class="bi bi-book"></i>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-controller="AdminCourses" asp-action="Index" class="btn btn-light btn-sm flex-fill">
+                        <i class="bi bi-list"></i> View All
+                    </a>
+                    <a asp-controller="AdminCourses" asp-action="Create" class="btn btn-light btn-sm flex-fill">
+                        <i class="bi bi-plus-circle"></i> Add New
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="bi bi-activity me-2"></i>
+                    System Activity
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted">Total Enrollments</span>
+                        <span class="badge badge-warning" style="font-size: 1rem; padding: 0.5rem 1rem;">@Model.TotalEnrollments</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 75%"></div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted">Pending Questions</span>
+                        <span class="badge badge-primary" style="font-size: 1rem; padding: 0.5rem 1rem;">@Model.PendingQuestions</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: 45%"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted">Upcoming Meetings</span>
+                        <span class="badge badge-success" style="font-size: 1rem; padding: 0.5rem 1rem;">@Model.UpcomingMeetings</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 60%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,134 @@
+﻿@model CenterConnect.Models.ViewModels.Instructor.InstructorProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="row g-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-2">My Profile</h1>
+                <p class="text-muted mb-0">Update your professional information</p>
+            </div>
+            <a asp-controller="InstructorDashboard" asp-action="Index" class="btn btn-light">
+                <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <!-- IMPORTANT: Add enctype for file upload -->
+                <form asp-action="Index" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <input type="hidden" asp-for="InstructorId" />
+                    <input type="hidden" asp-for="ProfilePictureUrl" />
+
+                    <!-- Profile Picture Section -->
+                    <div class="mb-4 text-center">
+                        @if (!string.IsNullOrEmpty(Model.ProfilePictureUrl))
+                        {
+                            <img src="@Model.ProfilePictureUrl" alt="Profile Picture"
+                                 class="rounded-circle mb-3"
+                                 style="width: 150px; height: 150px; object-fit: cover;"
+                                 onerror="this.src='/images/default-profile.jpg'">
+                        }
+                        else
+                        {
+                            <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3"
+                                 style="width: 150px; height: 150px; font-size: 48px;">
+                                <i class="bi bi-person"></i>
+                            </div>
+                        }
+
+                        <div>
+                            <label asp-for="ProfilePicture" class="form-label">Upload New Profile Picture</label>
+                            <input asp-for="ProfilePicture" type="file" class="form-control" accept="image/*" />
+                            <span asp-validation-for="ProfilePicture" class="text-danger"></span>
+                            <small class="text-muted d-block mt-1">Accepted formats: JPG, PNG, GIF (Max 5MB)</small>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="mb-4">
+                        <label asp-for="Bio" class="form-label">Bio</label>
+                        <textarea asp-for="Bio" class="form-control" rows="4"
+                                  placeholder="Tell students about yourself..."></textarea>
+                        <span asp-validation-for="Bio" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Expertise" class="form-label">Expertise</label>
+                        <input asp-for="Expertise" class="form-control"
+                               placeholder="e.g., Mathematics, Computer Science" />
+                        <span asp-validation-for="Expertise" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Education" class="form-label">Education</label>
+                        <input asp-for="Education" class="form-control"
+                               placeholder="e.g., PhD in Computer Science" />
+                        <span asp-validation-for="Education" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="YearsOfExperience" class="form-label">Years of Experience</label>
+                        <input asp-for="YearsOfExperience" type="number" class="form-control" />
+                        <span asp-validation-for="YearsOfExperience" class="text-danger"></span>
+                    </div>
+
+                    <div class="separator my-4"></div>
+
+                    <div class="d-flex justify-content-end gap-3">
+                        <a asp-controller="InstructorDashboard" asp-action="Index" class="btn btn-light">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-2"></i>Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card bg-light-info">
+            <div class="card-body">
+                <h5 class="mb-3"><i class="bi bi-info-circle me-2"></i>Profile Tips</h5>
+                <ul class="mb-0" style="padding-left: 20px;">
+                    <li class="mb-2">Upload a professional photo</li>
+                    <li class="mb-2">Keep your bio concise and engaging</li>
+                    <li class="mb-2">Highlight your teaching experience</li>
+                    <li class="mb-2">List your areas of expertise</li>
+                    <li>Update regularly to stay current</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+
+
+
+    <script>
+
+        // Preview image before upload
+        document.querySelector('input[type="file"]').addEventListener('change', function(e) {
+            if (e.target.files && e.target.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var img = document.querySelector('img');
+                    if (img) {
+                        img.src = e.target.result;
+                    }
+                }
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+    </script>
+}

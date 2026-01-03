@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Welcome to CenterConnect";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3">Welcome to CenterConnect</h1>
+        <p class="lead text-muted mb-4">
+            Connect students with instructors through our intelligent queue management system
+        </p>
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <div class="d-flex gap-3 justify-content-center">
+                <a href="/Identity/Account/Login" class="btn btn-primary btn-lg">
+                    <i class="fas fa-sign-in-alt me-2"></i> Login
+                </a>
+                <a href="/Identity/Account/Register" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-user-plus me-2"></i> Register
+                </a>
+            </div>
+        }
+    </div>
+
+    <div class="row g-4 mt-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-user-graduate fa-3x text-primary"></i>
+                    </div>
+                    <h4>For Students</h4>
+                    <p class="text-muted">Ask questions, book meetings, and connect with instructors easily</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-chalkboard-teacher fa-3x text-success"></i>
+                    </div>
+                    <h4>For Instructors</h4>
+                    <p class="text-muted">Manage student questions and schedule meetings efficiently</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-cog fa-3x text-warning"></i>
+                    </div>
+                    <h4>For Admins</h4>
+                    <p class="text-muted">Complete control over users, courses, and system settings</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

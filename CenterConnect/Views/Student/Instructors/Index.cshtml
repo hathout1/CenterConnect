@@ -1,0 +1,95 @@
+﻿@model List<CenterConnect.Models.ViewModels.Student.InstructorListViewModel>
+
+@{
+    ViewData["Title"] = "Our Instructors";
+}
+
+<div class="row g-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-2">Our Instructors</h1>
+                <p class="text-muted mb-0">Meet our experienced teaching staff</p>
+            </div>
+            <a asp-controller="StudentDashboard" asp-action="Index" class="btn btn-light">
+                <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var instructor in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-center mb-3">
+                            @if (!string.IsNullOrEmpty(instructor.ProfilePictureUrl))
+                            {
+                                <img src="@instructor.ProfilePictureUrl" alt="@instructor.Name"
+                                     class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover;">
+                            }
+                            else
+                            {
+                                <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center"
+                                     style="width: 80px; height: 80px; font-size: 32px;">
+                                    <i class="bi bi-person"></i>
+                                </div>
+                            }
+                        </div>
+
+                        <h5 class="card-title text-center mb-2">@instructor.Name</h5>
+
+                        @if (!string.IsNullOrEmpty(instructor.Expertise))
+                        {
+                            <p class="text-muted text-center mb-3">
+                                <small><i class="bi bi-briefcase me-1"></i>@instructor.Expertise</small>
+                            </p>
+                        }
+
+                        @if (!string.IsNullOrEmpty(instructor.Bio))
+                        {
+                            <p class="card-text small">@instructor.Bio</p>
+                        }
+
+                        <div class="mt-3">
+                            @if (instructor.YearsOfExperience > 0)
+                            {
+                                <span class="badge bg-light text-dark me-2">
+                                    <i class="bi bi-award me-1"></i>@instructor.YearsOfExperience years exp.
+                                </span>
+                            }
+
+                            @if (instructor.IsAvailable)
+                            {
+                                <span class="badge bg-success">
+                                    <i class="bi bi-check-circle me-1"></i>Available
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    <i class="bi bi-x-circle me-1"></i>Unavailable
+                                </span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-center py-5">
+                        <i class="bi bi-person-badge text-muted" style="font-size: 48px;"></i>
+                        <p class="text-muted mt-3">No instructors available at the moment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,231 @@
+﻿@model CenterConnect.Models.ViewModels.Student.AskQuestionViewModel
+
+@{
+    ViewData["Title"] = "Ask Question";
+}
+
+<div class="row g-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-2">Ask a Question</h1>
+                <p class="text-muted mb-0">Get help from your instructors</p>
+            </div>
+            <a asp-controller="StudentDashboard" asp-action="Index" class="btn btn-light">
+                <i class="bi bi-arrow-left me-2"></i>Back
+            </a>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="col-12">
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="col-12">
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    }
+    @if (TempData["Warning"] != null)
+    {
+        <div class="col-12">
+            <div class="alert alert-warning alert-dismissible fade show">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                @TempData["Warning"]
+                <a asp-controller="Enrollment" asp-action="Index" class="alert-link ms-2">Go to Enrollment</a>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    }
+
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <form asp-controller="Question" asp-action="Ask" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <input type="hidden" asp-for="StudentId" />
+
+                    <div class="mb-4">
+                        <label asp-for="InstructorId" class="form-label">Select Instructor</label>
+                        <select asp-for="InstructorId" id="instructorSelect" class="form-select">
+                            <option value="">-- Choose an instructor --</option>
+                            @if (Model?.AvailableInstructors != null)
+                            {
+                                @foreach (var instructor in Model.AvailableInstructors)
+                                {
+                                    <option value="@instructor.Id" selected="@(Model.InstructorId == instructor.Id)">
+                                        @instructor.Name
+                                    </option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="InstructorId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="CourseId" class="form-label">
+                            Related Course
+                            <small class="text-muted">(Only your enrolled courses with this instructor)</small>
+                        </label>
+                        <select asp-for="CourseId" id="courseSelect" class="form-select" disabled>
+                            <option value="">-- Select an instructor first --</option>
+                            @if (Model?.AvailableCourses != null && Model.AvailableCourses.Any())
+                            {
+                                @foreach (var course in Model.AvailableCourses)
+                                {
+                                    <option value="@course.Id" selected="@(Model.CourseId == course.Id)">
+                                        @course.Code - @course.Name
+                                    </option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="CourseId" class="text-danger"></span>
+                        <div id="courseLoading" class="text-muted mt-2" style="display: none;">
+                            <span class="spinner-border spinner-border-sm me-2"></span>Loading your enrolled courses...
+                        </div>
+                        <div id="noCourses" class="alert alert-warning mt-2" style="display: none;">
+                            <i class="bi bi-info-circle me-2"></i>
+                            You are not enrolled in any courses with this instructor.
+                            <a asp-controller="Enrollment" asp-action="Index" class="alert-link">Enroll in courses</a>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="QuestionText" class="form-label">Your Question</label>
+                        <textarea asp-for="QuestionText" class="form-control" rows="6"
+                                  placeholder="Describe your question in detail..."></textarea>
+                        <span asp-validation-for="QuestionText" class="text-danger"></span>
+                        <small class="text-muted">Minimum 10 characters</small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Priority" class="form-label">Priority Level</label>
+                        <select asp-for="Priority" class="form-select">
+                            <option value="5">⚪ Very Low - Can wait</option>
+                            <option value="4">🟢 Low - Not urgent</option>
+                            <option value="3" selected>🟡 Medium - Normal</option>
+                            <option value="2">🟠 High - Important</option>
+                            <option value="1">🔴 Critical - Urgent</option>
+                        </select>
+                        <span asp-validation-for="Priority" class="text-danger"></span>
+                    </div>
+
+                    <div class="separator my-4"></div>
+
+                    <div class="d-flex justify-content-end gap-3">
+                        <a asp-controller="StudentDashboard" asp-action="Index" class="btn btn-light">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send me-2"></i>Submit Question
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card bg-light-primary">
+            <div class="card-body">
+                <h5 class="mb-3"><i class="bi bi-info-circle me-2"></i>Tips for Asking Questions</h5>
+                <ul class="mb-0" style="padding-left: 20px;">
+                    <li class="mb-2">Be specific and clear</li>
+                    <li class="mb-2">Include relevant context</li>
+                    <li class="mb-2">Mention what you've tried</li>
+                    <li class="mb-2">Choose appropriate priority</li>
+                    <li class="mb-2">Only enrolled courses will appear</li>
+                    <li>Be respectful and patient</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Store selected instructor ID on page load
+        const selectedInstructorId = '@Model?.InstructorId';
+        const selectedCourseId = '@Model?.CourseId';
+
+        // On page load, if instructor is selected, load courses
+        document.addEventListener('DOMContentLoaded', function() {
+            if (selectedInstructorId && selectedInstructorId !== '0') {
+                loadCoursesForInstructor(selectedInstructorId);
+            }
+        });
+
+        document.getElementById('instructorSelect').addEventListener('change', function() {
+            const instructorId = this.value;
+            loadCoursesForInstructor(instructorId);
+        });
+
+        function loadCoursesForInstructor(instructorId) {
+            const courseSelect = document.getElementById('courseSelect');
+            const loading = document.getElementById('courseLoading');
+            const noCourses = document.getElementById('noCourses');
+
+            // Reset
+            courseSelect.innerHTML = '<option value="">-- Select a course --</option>';
+            courseSelect.disabled = true;
+            noCourses.style.display = 'none';
+
+            if (!instructorId || instructorId === '0') {
+                courseSelect.innerHTML = '<option value="">-- Select an instructor first --</option>';
+                return;
+            }
+
+            // Show loading
+            loading.style.display = 'block';
+
+            // Fetch instructor's courses that student is enrolled in
+            fetch(`/Student/Question/GetInstructorCourses?instructorId=${instructorId}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(courses => {
+                    loading.style.display = 'none';
+
+                    if (courses.length === 0) {
+                        courseSelect.innerHTML = '<option value="">No enrolled courses with this instructor</option>';
+                        noCourses.style.display = 'block';
+                        return;
+                    }
+
+                    // Populate dropdown with enrolled courses
+                    courses.forEach(course => {
+                        const option = document.createElement('option');
+                        option.value = course.id;
+                        option.textContent = `${course.code} - ${course.name}`;
+
+                        // Preserve selected course if validation failed
+                        if (selectedCourseId && course.id == selectedCourseId) {
+                            option.selected = true;
+                        }
+
+                        courseSelect.appendChild(option);
+                    });
+
+                    courseSelect.disabled = false;
+                })
+                .catch(error => {
+                    loading.style.display = 'none';
+                    console.error('Error loading courses:', error);
+                    courseSelect.innerHTML = '<option value="">Error loading courses</option>';
+                });
+        }
+    </script>
+}

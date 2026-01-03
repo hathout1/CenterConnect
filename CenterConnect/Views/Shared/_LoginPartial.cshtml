@@ -1,0 +1,128 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using CenterConnect.Models
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    var user = await UserManager.GetUserAsync(User);
+    var roles = user != null ? await UserManager.GetRolesAsync(user) : new List<string>();
+    var userRole = roles.FirstOrDefault() ?? "User";
+    var initials = user?.FullName?.Split(' ')
+        .Where(n => !string.IsNullOrWhiteSpace(n))
+        .Take(2)
+        .Select(n => n[0])
+        .Aggregate("", (acc, c) => acc + c) ?? "U";
+
+    <div class="user-menu dropdown">
+        <button class="dropdown-toggle"
+                type="button"
+                id="userMenuDropdown"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+            <div class="user-avatar">@initials</div>
+            <div class="user-info">
+                <span class="user-name">@(user?.FullName ?? "User")</span>
+                <span class="user-role">@userRole</span>
+            </div>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuDropdown">
+            <!-- User Info Header -->
+            <li>
+                <h6 class="dropdown-header">
+                    <div class="fw-bold">@(user?.FullName ?? "User")</div>
+                    <small class="text-muted">@(user?.Email)</small>
+                </h6>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+
+            <!-- Role-Specific Links -->
+            @if (User.IsInRole("Admin"))
+            {
+                <li>
+                    <a class="dropdown-item" asp-controller="Admin" asp-action="Dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Admin Dashboard</span>
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+            }
+
+            @if (User.IsInRole("Instructor"))
+            {
+                <li>
+                    <a class="dropdown-item" asp-controller="Instructor" asp-action="Dashboard">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>My Courses</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" asp-controller="Instructor" asp-action="Meetings">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>My Meetings</span>
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+            }
+
+            @if (User.IsInRole("Student"))
+            {
+                <li>
+                    <a class="dropdown-item" asp-controller="Student" asp-action="Dashboard">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>My Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" asp-controller="Student" asp-action="Courses">
+                        <i class="fas fa-book"></i>
+                        <span>My Courses</span>
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+            }
+
+            <!-- Common Links -->
+            <li>
+                <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">
+                    <i class="fas fa-user-cog"></i>
+                    <span>Profile Settings</span>
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/ChangePassword">
+                    <i class="fas fa-key"></i>
+                    <span>Change Password</span>
+                </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+
+            <!-- Logout -->
+            <li>
+                <form asp-area="Identity"
+                      asp-page="/Account/Logout"
+                      asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                      method="post"
+                      class="d-inline">
+                    <button type="submit" class="dropdown-item text-danger">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
+}
+else
+{
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary btn-sm" asp-area="Identity" asp-page="/Account/Login">
+            <i class="fas fa-sign-in-alt me-1"></i>Login
+        </a>
+        <a class="btn btn-primary btn-sm" asp-area="Identity" asp-page="/Account/Register">
+            <i class="fas fa-user-plus me-1"></i>Register
+        </a>
+    </div>
+}

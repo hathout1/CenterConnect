@@ -1,0 +1,98 @@
+﻿@model CenterConnect.Models.ViewModels.Instructor.ScheduleMeetingViewModel
+
+@{
+    ViewData["Title"] = "Schedule Meeting";
+}
+
+<div class="row g-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-2">Schedule Meeting</h1>
+                <p class="text-muted mb-0">Set up a meeting with the student</p>
+            </div>
+            <a asp-action="Index" class="btn btn-light">
+                <i class="bi bi-arrow-left me-2"></i>Back to Queue
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <div class="alert alert-info mb-4">
+                    <h5 class="alert-heading">
+                        <i class="bi bi-person me-2"></i>Student: @Model.StudentName
+                    </h5>
+                    <hr>
+                    <p class="mb-0"><strong>Question:</strong></p>
+                    <p class="mb-0">@Model.QuestionText</p>
+                </div>
+
+                <form asp-action="SchedulePost" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <!-- Hidden fields for IDs and display data -->
+                    <input type="hidden" asp-for="QuestionId" />
+                    <input type="hidden" asp-for="InstructorId" />
+                    <input type="hidden" asp-for="StudentId" />
+                    <input type="hidden" asp-for="StudentName" />
+                    <input type="hidden" asp-for="QuestionText" />
+
+                    <div class="mb-4">
+                        <label asp-for="ScheduledDate" class="form-label">Meeting Date & Time</label>
+                        <input asp-for="ScheduledDate" type="datetime-local" class="form-control" />
+                        <span asp-validation-for="ScheduledDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Duration" class="form-label">Duration (minutes)</label>
+                        <select asp-for="Duration" class="form-select">
+                            <option value="15">15 minutes</option>
+                            <option value="30" selected>30 minutes</option>
+                            <option value="45">45 minutes</option>
+                            <option value="60">60 minutes</option>
+                        </select>
+                        <span asp-validation-for="Duration" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Location" class="form-label">Meeting Location (Optional)</label>
+                        <input asp-for="Location" class="form-control" placeholder="e.g., Office 101, Building A" />
+                        <span asp-validation-for="Location" class="text-danger"></span>
+                        <small class="text-muted">Leave empty for online meetings</small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="MeetingUrl" class="form-label">Online Meeting Link (Optional)</label>
+                        <input asp-for="MeetingUrl" class="form-control"
+                               placeholder="https://zoom.us/j/..." />
+                        <span asp-validation-for="MeetingUrl" class="text-danger"></span>
+                        <small class="text-muted">Provide a link for virtual meetings</small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Notes" class="form-label">Notes (Optional)</label>
+                        <textarea asp-for="Notes" class="form-control" rows="3"
+                                  placeholder="Any additional information..."></textarea>
+                        <span asp-validation-for="Notes" class="text-danger"></span>
+                    </div>
+
+                    <div class="separator my-4"></div>
+
+                    <div class="d-flex justify-content-end gap-3">
+                        <a asp-action="Index" class="btn btn-light">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-calendar-check me-2"></i>Schedule Meeting
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

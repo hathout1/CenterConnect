@@ -1,0 +1,165 @@
+﻿@model CenterConnect.Models.ViewModels.Admin.AssignInstructorViewModel
+
+@{
+    ViewData["Title"] = "Assign Instructor";
+}
+
+<div class="row g-4">
+    <!-- Header Section -->
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-2">Assign Instructor to Course</h1>
+                <p class="text-muted mb-0">
+                    Course: <strong>@(Model?.CourseName ?? "Unknown")</strong>
+                </p>
+            </div>
+            <a asp-controller="AdminCourses" asp-action="Index" class="btn btn-light">
+                <i class="bi bi-arrow-left me-2"></i>Back to Courses
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Form -->
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-person-plus-fill me-2"></i>Select Instructor
+                </h5>
+            </div>
+            <div class="card-body">
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <form asp-controller="AdminCourses" asp-action="AssignInstructor" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <!-- Hidden Fields -->
+                    <input type="hidden" asp-for="CourseId" />
+                    <input type="hidden" asp-for="CourseName" />
+
+                    <!-- Validation Summary -->
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <!-- Instructor Dropdown -->
+                    <div class="mb-4">
+                        <label asp-for="InstructorId" class="form-label fw-bold">
+                            @Html.DisplayNameFor(m => m.InstructorId)
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <select asp-for="InstructorId" class="form-select form-select-lg">
+                            <option value="">-- Select an instructor --</option>
+                            @if (Model?.AvailableInstructors != null && Model.AvailableInstructors.Any())
+                            {
+                                foreach (var instructor in Model.AvailableInstructors)
+                                {
+                                    <option value="@instructor.Id">
+                                        @instructor.Name - @instructor.Email
+                                    </option>
+                                }
+                            }
+                            else
+                            {
+                                <option value="" disabled>No instructors available</option>
+                            }
+                        </select>
+
+                        <span asp-validation-for="InstructorId" class="text-danger small"></span>
+
+                        <!-- Help Text -->
+                        <div class="form-text">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Select an available instructor to assign to this course
+                        </div>
+
+                        <!-- No Instructors Warning -->
+                        @if (Model?.AvailableInstructors == null || !Model.AvailableInstructors.Any())
+                        {
+                            <div class="alert alert-warning mt-3 mb-0">
+                                <i class="bi bi-exclamation-triangle me-2"></i>
+                                <strong>No instructors available.</strong>
+                                <br />
+                                Please add instructors first or make sure at least one instructor is marked as available.
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Separator -->
+                    <hr class="my-4" />
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-controller="AdminCourses" asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-x-circle me-2"></i>Cancel
+                        </a>
+                        <button type="submit"
+                                class="btn btn-primary"
+                                @(Model?.AvailableInstructors == null || !Model.AvailableInstructors.Any() ? "disabled" : "")>
+                            <i class="bi bi-check-circle me-2"></i>Assign Instructor
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Card -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-info-circle-fill me-2"></i>Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <h6 class="fw-bold mb-3">Course Details</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="bi bi-book text-primary me-2"></i>
+                        <strong>Course:</strong> @(Model?.CourseName ?? "N/A")
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-people text-success me-2"></i>
+                        <strong>Available Instructors:</strong> @(Model?.AvailableInstructors?.Count ?? 0)
+                    </li>
+                </ul>
+
+                <hr />
+
+                <h6 class="fw-bold mb-3">Instructions</h6>
+                <ol class="small">
+                    <li class="mb-2">Select an instructor from the dropdown</li>
+                    <li class="mb-2">Click "Assign Instructor" to confirm</li>
+                    <li class="mb-2">The instructor will be notified of the assignment</li>
+                </ol>
+
+                <div class="alert alert-info mt-3 mb-0">
+                    <i class="bi bi-lightbulb me-2"></i>
+                    <strong>Tip:</strong> You can assign multiple instructors to the same course.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Auto-focus on instructor dropdown
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdown = document.querySelector('select[name="InstructorId"]');
+            if (dropdown && dropdown.options.length > 1) {
+                dropdown.focus();
+            }
+        });
+    </script>
+}

@@ -1,0 +1,398 @@
+﻿/* ============================================
+   AUTH.CSS - LOGIN & REGISTER STYLES
+   ============================================ */
+
+:root {
+    --primary: #009ef7;
+    --primary-light: #f1faff;
+    --dark: #1f2937;
+    --text: #7e8299;
+    --border: #e4e6ef;
+    --error: #ef4444;
+    --success: #34d399;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.auth-page {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ============================================
+   CONTAINER & CARD
+   ============================================ */
+
+.auth-container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.auth-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   LEFT SIDE - BRANDING
+   ============================================ */
+
+.auth-left {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-left-content {
+    max-width: 400px;
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+    .auth-brand i {
+        font-size: 32px;
+    }
+
+.auth-brand-text {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.auth-welcome {
+    margin-bottom: 40px;
+}
+
+    .auth-welcome h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        line-height: 1.3;
+    }
+
+    .auth-welcome p {
+        font-size: 14px;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
+
+.auth-features {
+    list-style: none;
+}
+
+    .auth-features li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 14px;
+    }
+
+    .auth-features i {
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+/* ============================================
+   RIGHT SIDE - FORM
+   ============================================ */
+
+.auth-right {
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-form-header {
+    margin-bottom: 30px;
+}
+
+    .auth-form-header h2 {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 8px;
+    }
+
+    .auth-form-header p {
+        font-size: 14px;
+        color: var(--text);
+    }
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+
+.auth-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--dark);
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 14px;
+        transition: var(--transition);
+        font-family: inherit;
+    }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .form-group input.is-invalid {
+            border-color: var(--error);
+        }
+
+    .form-group textarea {
+        resize: vertical;
+    }
+
+/* ============================================
+   FORM ROW (2 COLUMNS)
+   ============================================ */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* ============================================
+   ROLE SELECTOR
+   ============================================ */
+
+.role-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.role-option {
+    cursor: pointer;
+}
+
+    .role-option input[type="radio"] {
+        display: none;
+    }
+
+.role-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    transition: var(--transition);
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.role-option input[type="radio"]:checked + .role-label {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.role-label i {
+    font-size: 18px;
+}
+
+/* ============================================
+   INSTRUCTOR SECTION (HIDDEN BY DEFAULT)
+   ============================================ */
+
+.instructor-section {
+    display: none;
+    animation: slideDown 0.3s ease;
+}
+
+    .instructor-section.active {
+        display: block;
+    }
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn-primary {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+    .btn-primary:hover {
+        background: #0077c7;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+    }
+
+    .btn-primary:active {
+        transform: translateY(0);
+    }
+
+/* ============================================
+   ALERTS
+   ============================================ */
+
+.auth-alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+    .auth-alert i {
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+.auth-alert-danger {
+    background: #fef2f2;
+    color: var(--error);
+    border: 1px solid #fecaca;
+}
+
+.auth-alert-success {
+    background: #f0fdf4;
+    color: var(--success);
+    border: 1px solid #86efac;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text);
+}
+
+    .auth-footer a {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+        margin-left: 5px;
+        transition: var(--transition);
+    }
+
+        .auth-footer a:hover {
+            color: #0077c7;
+        }
+
+/* ============================================
+   VALIDATION MESSAGES
+   ============================================ */
+
+.text-danger {
+    color: var(--error);
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .auth-card {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-left {
+        padding: 40px 20px;
+        min-height: 300px;
+    }
+
+    .auth-right {
+        padding: 40px 20px;
+    }
+
+    .auth-welcome h1 {
+        font-size: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .role-selector {
+        grid-template-columns: 1fr 1fr;
+    }
+}
